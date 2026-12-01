@@ -92,7 +92,7 @@ header{min-height:0;padding:12px 16px;border-radius:0;background:#134E4A;align-i
 <div id="lock"><div class="card">
   <h2 id="lockTitle">تسجيل الدخول</h2>
   <input id="pass" type="password" placeholder="كلمة المرور">
-  <button id="enter" class="primary">دخول</button><div style="margin-top:12px;border-top:1px solid var(--line);padding-top:8px"><input id="loginClient" dir="ltr" placeholder="OAuth Client ID" autocomplete="off"><button id="googleLogin" class="soft">Google</button><p id="loginStatus" role="status"></p></div>
+  <button id="enter" class="primary">دخول</button><div style="margin-top:12px;border-top:1px solid var(--line);padding-top:8px"><label for="loginClient" style="font-size:12px;display:block">OAuth Client ID</label><input id="loginClient" type="text" name="clients_oauth_identifier" dir="ltr" placeholder="…apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="googleLogin" type="button" class="soft">الدخول بحساب Google</button><p id="loginStatus" role="status" aria-live="polite" style="font-size:13px;overflow-wrap:anywhere">RC 2.1 · Loading…</p></div>
   
 </div></div>
 
@@ -1503,5 +1503,5 @@ let logged = false;
 try { logged = v3Session.getItem('logged') === '1'; } catch (e) {}
 if (logged && read(PASS)) start();
 </script>
-<dialog id="cloudBusy" style="border:0;border-radius:16px;padding:24px;max-width:90%;background:var(--card);color:var(--text)"><p id="cloudProgress" aria-live="polite">Sync…</p></dialog><script src="core.js"></script><script src="cloud.js"></script><script src="maps-calendar.js"></script></body>
+<dialog id="cloudBusy" style="border:0;border-radius:16px;padding:24px;max-width:90%;background:var(--card);color:var(--text)"><p id="cloudProgress" aria-live="polite">Sync…</p></dialog><script src="core.js"></script><script src="cloud.js?v=rc21" onerror="document.getElementById('loginStatus').textContent='Cloud script failed to load · RC 2.1'"></script><script>if(!document.getElementById("googleLogin").onclick){document.getElementById("loginStatus").textContent="Cloud initialization failed · RC 2.1";}else if(document.getElementById("loginStatus").textContent==="RC 2.1 · Loading…"){document.getElementById("loginStatus").textContent="RC 2.1";}</script><script src="maps-calendar.js"></script></body>
 </html>
